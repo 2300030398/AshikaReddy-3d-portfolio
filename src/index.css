@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #03060f;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: radial-gradient(circle at 75% 20%, rgba(14, 25, 54, 0.55) 0%, #03060f 55%);
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #03060f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.65), rgba(16, 185, 129, 0.55));
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(232, 201, 115, 0.9), rgba(52, 211, 153, 0.85));
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: linear-gradient(145deg, rgba(10, 18, 40, 0.72), rgba(4, 8, 20, 0.56));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(212, 175, 55, 0.16);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-panel-emerald {
+    background: linear-gradient(145deg, rgba(6, 28, 26, 0.68), rgba(4, 10, 22, 0.58));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(110, 231, 183, 0.08);
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(115deg, #f5e1a4 0%, #d4af37 38%, #fef3c7 55%, #b89222 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .emerald-gold-text {
+    background: linear-gradient(110deg, #f5e1a4 0%, #d4af37 40%, #34d399 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-gold {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #e8c973 0%, #d4af37 50%, #b89222 100%);
+    color: #03060f;
+    font-weight: 700;
+    box-shadow: 0 0 28px rgba(212, 175, 55, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 42px rgba(212, 175, 55, 0.52), 0 12px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .btn-glass {
+    background: rgba(8, 16, 36, 0.65);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: #f5e1a4;
+    transition: all 0.25s ease;
+  }
+  .btn-glass:hover {
+    background: rgba(212, 175, 55, 0.14);
+    border-color: rgba(232, 201, 115, 0.72);
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px rgba(212, 175, 55, 0.2);
+  }
+
+  .btn-emerald {
+    background: rgba(6, 36, 28, 0.65);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(16, 185, 129, 0.42);
+    color: #6ee7b7;
+    transition: all 0.25s ease;
+  }
+  .btn-emerald:hover {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(52, 211, 153, 0.78);
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px rgba(16, 185, 129, 0.24);
+  }
+
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #e8c973;
+  }
+}
+
+/* Soft radial vignette mask for seamless photo integration onto dark obsidian stage */
+.character-stage-mask {
+  -webkit-mask-image: radial-gradient(ellipse 68% 82% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.85) 72%, transparent 98%);
+  mask-image: radial-gradient(ellipse 68% 82% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.85) 72%, transparent 98%);
+}
+
+/* Subtle natural film grain overlay */
+.cinematic-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Animated stage floor sheen */
+@keyframes sweepLight {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.shine-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+.shine-sweep:hover::after {
+  animation: sweepLight 0.9s ease forwards;
+}
+
+/* Natural subtle breathing & executive presence animation */
+@keyframes breathePresence {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.008);
+  }
+}
+.presence-breathe {
+  animation: breathePresence 5.5s ease-in-out infinite;
+}
+
+/* Realistic walking cadence vertical bounce + alternating shoulder sway during entrance */
+@keyframes walkCadenceStrong {
+  0%   { transform: translateY(0px) translateX(-4px) rotate(-1.2deg); }
+  12%  { transform: translateY(-14px) translateX(0px) rotate(0deg); }
+  25%  { transform: translateY(0px) translateX(4px) rotate(1.2deg); }
+  37%  { transform: translateY(-13px) translateX(0px) rotate(0deg); }
+  50%  { transform: translateY(0px) translateX(-3px) rotate(-1.0deg); }
+  62%  { transform: translateY(-10px) translateX(0px) rotate(0deg); }
+  75%  { transform: translateY(0px) translateX(2.5px) rotate(0.7deg); }
+  88%  { transform: translateY(-5px) translateX(0px) rotate(0deg); }
+  100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+}
+.walk-cadence-strong {
+  animation: walkCadenceStrong 3.4s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+/* Forward scrolling runway grid lines creating natural walk-toward-camera depth */
+@keyframes runwayAdvance {
+  0% { background-position: 0px 0px; }
+  100% { background-position: 0px 72px; }
+}
+
+/* Rhythmic glowing footstep ripple rings on stage floor */
+@keyframes footstepRipple {
+  0% { transform: scale(0.45); opacity: 0.8; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+.footstep-ripple {
+  animation: footstepRipple 0.9s ease-out infinite;
+}
+
+/* Soft horizontal scanline for holographic UI previews */
+@keyframes scanBeam {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(350%); }
+}
+.scan-beam {
+  animation: scanBeam 5.5s linear infinite;
+}
