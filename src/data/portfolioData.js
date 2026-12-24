@@ -16,7 +16,7 @@ export const PROFILE = {
     github: 'https://github.com/2300030398',
     leetcode: 'https://leetcode.com/u/KLU_2300030398/',
     codechef: 'https://www.codechef.com/users/kle2300030398',
-    portfolio: 'https://portfolio-cgg0.onrender.com',
+    portfolio: 'https://ashikareddy-3d-portfolio.onrender.com',
   },
   summary:
     'Computer Science and Engineering student with a 9.77/10 CGPA, strong problem-solving and analytical skills, and hands-on proficiency in Python, SQL, Django, PostgreSQL, and full-stack web development. Passionate about building AI-powered web applications, Machine Learning systems, Exploratory Data Analysis (EDA), and exploring Cybersecurity to craft scalable, reliable digital solutions.',
